@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Christmas Gift For You ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css?v=4" />
+</head>
+<body>
+  <div class="vignette-frame" aria-hidden="true"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <main class="gift-stage">
+    <div id="gift-shell" class="gift-shell">
+      <div id="loading-state" class="card">
+        <h2 style="font-family: var(--font-script); font-size: 2.3rem; font-weight: 400;">Unwrapping your magic...</h2>
+        <p style="color: var(--muted-ivory); font-family: var(--font-serif); font-style: italic;">Preparing your Christmas gift</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vertical Crimson Velvet Curtain Closing Finale -->
+  <div id="curtain-overlay" class="curtain-overlay" aria-hidden="true">
+    <div class="curtain-panel curtain-top"></div>
+    <div class="curtain-panel curtain-bottom"></div>
+    <div class="curtain-content">
+      <div class="sliding-xmas">Happy Christmas 🎄</div>
+      <p style="color: var(--champagne); font-family: var(--font-serif); font-size: 1.2rem; font-style: italic; max-width: 420px; margin-bottom: 24px;">
+        Pass the warmth forward and create a keepsake for someone you adore.
+      </p>
+      <a href="/create" class="gift-cta-btn">
+        Send a gift to your loved ones ✨
+      </a>
+    </div>
+  </div>
+
+  <!-- Lightbox for Photo Zoom -->
+  <div id="lightbox" class="modal-backdrop" style="cursor: pointer;">
+    <img id="lightbox-img" src="" alt="Memory" style="max-width: 92vw; max-height: 86dvh; border-radius: 4px; border: 8px solid var(--ivory); box-shadow: 0 26px 68px rgba(0,0,0,0.85);" />
+  </div>
+
+  <script src="/static/js/snow.js?v=4"></script>
+  <script src="/static/js/gift.js?v=4"></script>
+</body>
+</html>

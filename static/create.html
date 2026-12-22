@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Create Your Christmas Gift — MerryMoments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css?v=4" />
+</head>
+<body>
+  <div class="vignette-frame" aria-hidden="true"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="page-shell">
+    <nav class="top-nav">
+      <a href="/" class="back-link">← Home</a>
+      <span class="brand-mark">MerryMoments</span>
+    </nav>
+
+    <header class="page-header">
+      <h1>Wrap Your Christmas Gift</h1>
+      <p>Share a few heartfelt details and we'll seal them into six interactive keepsakes.</p>
+    </header>
+
+    <form id="gift-form" novalidate>
+      <!-- Step 1: Names -->
+      <section class="card">
+        <span class="card-badge">The Addressees</span>
+        <h2>Who is this gift from &amp; for?</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sender_name">Your Name (From)</label>
+            <input id="sender_name" name="sender_name" type="text" class="text-input" placeholder="e.g., Dishant" required maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="recipient_name">Their Name (To)</label>
+            <input id="recipient_name" name="recipient_name" type="text" class="text-input" placeholder="e.g., Aarav" required maxlength="60" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: 6 Questions rendered dynamically -->
+      <div id="questions-container"></div>
+
+      <!-- Step 3: Extra personal note -->
+      <section class="card">
+        <span class="card-badge">With Love</span>
+        <h2>Anything else you'd like to say to them?</h2>
+        <p style="color: var(--muted-ivory); font-size: 0.9rem; margin-bottom: 12px; font-family: var(--font-serif); font-style: italic;">
+          An inside joke, a quiet thank you, or a wish straight from your heart.
+        </p>
+        <textarea id="extra_message" class="text-area" placeholder="Write whatever you wish to tell them this Christmas..."></textarea>
+      </section>
+
+      <!-- Step 4: Unlimited photo upload -->
+      <section class="card">
+        <span class="card-badge">Treasured Photographs</span>
+        <h2>Add photos of you or them (optional)</h2>
+        <p style="color: var(--muted-ivory); font-size: 0.9rem; margin-bottom: 14px; font-family: var(--font-serif); font-style: italic;">
+          Select as many memories as you wish — we compress and store them safely inside your gift.
+        </p>
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0">
+          <div class="dropzone-icon">🖼️</div>
+          <p><strong>Tap or click to choose photos</strong></p>
+          <small>JPG, PNG, or WEBP • Upload as many as you want</small>
+          <input id="photo-input" type="file" accept="image/*" multiple hidden />
+        </div>
+
+        <div id="preview-grid" class="preview-grid"></div>
+      </section>
+
+      <div id="form-error" class="form-error"></div>
+
+      <div class="submit-bar">
+        <button id="submit-btn" type="submit" class="gift-cta-btn">
+          Seal &amp; Wrap My Gift ✨
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Luxury Ivory Gift Ready Modal -->
+  <div id="share-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="font-size: 2.2rem; margin-bottom: 4px;">🎀✨</div>
+      <h2>Your Gift Is Sealed</h2>
+      <p id="modal-subtitle"></p>
+
+      <div id="local-warning" class="local-warning">
+        <strong>📱 Sending to a phone?</strong> You're currently running on <code>localhost</code>, which only opens on this laptop. Once you deploy to <strong>Render</strong>, this link will automatically switch to your live <code>https://...onrender.com</code> URL so anyone can open it on their phone from WhatsApp!
+      </div>
+
+      <div class="share-link-box">
+        <input id="share-url-input" type="text" readonly />
+        <button id="copy-link-btn" type="button" class="btn-secondary">Copy</button>
+      </div>
+
+      <div class="modal-actions">
+        <a id="whatsapp-btn" href="#" target="_blank" rel="noopener" class="btn-primary btn-whatsapp">
+          💬 Send on WhatsApp
+        </a>
+        <a id="preview-gift-btn" href="#" class="btn-secondary">
+          Open Gift Preview
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/snow.js?v=4"></script>
+  <script src="/static/js/create.js"></script>
+</body>
+</html>
